@@ -41,7 +41,7 @@ public abstract class NoiseBasedChunkGeneratorMixin {
         int chunkX = chunk.getPos().x();
         int chunkZ = chunk.getPos().z();
 
-        if (!VoidWorldBoundary.isInside(chunkX, chunkZ)) {
+        if (!VoidWorldBoundary.intersectsPlayableArea(chunkX, chunkZ)) {
 
             cir.setReturnValue(
                     CompletableFuture.completedFuture(chunk)

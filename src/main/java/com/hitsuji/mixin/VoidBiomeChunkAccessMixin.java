@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
         ChunkPos pos = chunk.getPos();
 
-        if (!VoidWorldBoundary.isInside(pos.x(), pos.z())) {
+        if (!VoidWorldBoundary.intersectsPlayableArea(pos.x(), pos.z())) {
             Holder<Biome> voidBiome = VoidBiomeHolder.get();
             if (voidBiome == null) {
                 return biomeResolver;
@@ -36,4 +36,4 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
         }
         return biomeResolver;
     }
-    }
+}

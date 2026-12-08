@@ -1,7 +1,7 @@
-
 package com.hitsuji.mixin;
 
 import com.hitsuji.world.VoidWorldBoundary;
+import com.hitsuji.world.WorldBoundaryCleanup;
 import com.hitsuji.world.WorldShellGenerator;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -20,7 +20,7 @@ public abstract class ChunkGeneratorWorldShellMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void stillness$handleWorldShell(
+    private void stillness$stopOutsideDecoration(
             WorldGenLevel level,
             ChunkAccess chunk,
             StructureManager structureManager,
@@ -29,13 +29,30 @@ public abstract class ChunkGeneratorWorldShellMixin {
         int chunkX = chunk.getPos().x();
         int chunkZ = chunk.getPos().z();
 
-        if (!VoidWorldBoundary.isInside(chunkX, chunkZ)) {
-
-            if (VoidWorldBoundary.isBoundaryChunk(chunkX, chunkZ)) {
-                WorldShellGenerator.generate(level, chunk);
-            }
-
+        // Preserve the void outside the playable circular area.
+        if (!VoidWorldBoundary.intersectsPlayableArea(chunkX, chunkZ)) {
             ci.cancel();
         }
+    }
+
+    @Inject(method = "applyBiomeDecoration", at = @At("TAIL"))
+    private void stillness$generateWorldShell(
+            WorldGenLevel level,
+            ChunkAccess chunk,
+            StructureManager structureManager,
+            CallbackInfo ci
+    ) {
+        int chunkX = chunk.getPos().x();
+        int chunkZ = chunk.getPos().z();
+
+        if (!VoidWorldBoundary.intersectsPlayableArea(chunkX, chunkZ)) {
+            return;
+        }
+
+        // Remove terrain and structures beyond the dome.
+        WorldBoundaryCleanup.clearOutside(level, chunk);
+
+        // Generate the reinforced deepslate shell last.
+        WorldShellGenerator.generate(level, chunk);
     }
 }

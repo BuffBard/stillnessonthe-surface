@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
             int chunkX = chunkPos.x();
             int chunkZ = chunkPos.z();
 
-            if (!VoidWorldBoundary.isInside(chunkX, chunkZ)) {
+            if (!VoidWorldBoundary.intersectsPlayableArea(chunkX, chunkZ)) {
                 ci.cancel();
         }
     }

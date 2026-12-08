@@ -34,7 +34,7 @@ public class ChunkGeneratorMixin {
         int chunkX = centerChunk.getPos().x();
         int chunkZ = centerChunk.getPos().z();
 
-        if (!VoidWorldBoundary.isInside(chunkX, chunkZ)) {
+        if (!VoidWorldBoundary.intersectsPlayableArea(chunkX, chunkZ)) {
             ci.cancel();
         }
 

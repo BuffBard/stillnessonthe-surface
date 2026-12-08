@@ -5,9 +5,11 @@
   "mixins": [
     "ChunkGeneratorMixin",
     "ChunkGeneratorWorldShellMixin",
+    "MonsterRoomFeatureMixin",
     "NoiseBasedChunkGeneratorMixin",
     "StructureStartMixin",
-    "VoidBiomeChunkAccessMixin"
+    "VoidBiomeChunkAccessMixin",
+    "WorldGenRegionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

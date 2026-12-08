@@ -18,6 +18,7 @@ public class VoidWorldBoundaryConfig {
                     .resolve("voidworld.properties");
 
     private static int worldRadius = 20;
+    private static int panelSize = 50;
 
     public static void load() {
         Properties properties = new Properties();
@@ -39,10 +40,20 @@ public class VoidWorldBoundaryConfig {
                                     "worldRadius", "20"
                             )
                     ));
+            panelSize = Math.max(0,
+                    Integer.parseInt(
+                            properties.getProperty(
+                                    "PanelSize", "50"
+                            )
+                    ));
 
             properties.setProperty(
                     "worldRadius",
                     String.valueOf(worldRadius)
+            );
+            properties.setProperty(
+                    "panelSize",
+                    String.valueOf(panelSize)
             );
 
             Files.createDirectories(CONFIG_PATH.getParent());
@@ -59,10 +70,14 @@ public class VoidWorldBoundaryConfig {
                             + e.getMessage()
             );
             worldRadius = 20;
+            panelSize = 50;
         }
     }
 
     public static int getWorldRadius() {
         return worldRadius;
+    }
+    public static int getPanelSize(){
+        return panelSize;
     }
 }
